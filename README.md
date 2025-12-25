@@ -1,97 +1,125 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Blog App - React Native Assessment
 
-# Getting Started
+We created this project as a assessment, React Native application to demonstrate practices in mobile development, state management, and testing.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Getting Started
 
-## Step 1: Start Metro
+Follow these instructions to set up and run the project on your local machine.
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+### Prerequisites
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- **Node.js** (>= 20, developed with v25.2.1)
+- **npm** or **yarn**
+- **CocoaPods** (for iOS)
+- **Android Studio** / **Xcode** (for emulators/simulators)
+
+### Installation
+
+1. **Clone the repository:**
+
+   ```sh
+   git clone <repository_url>
+   cd blogs-app-react-native
+   ```
+
+2. **Install dependencies:**
+
+   ```sh
+   npm install
+   # or
+   yarn install
+   ```
+
+3. **Install iOS Pods (Mac only):**
+   ```sh
+   cd ios && pod install && cd ..
+   ```
+
+### Running the App
+
+1. **Start Metro Bundler:**
+
+   ```sh
+   npm start
+   ```
+
+2. **Run on Android:**
+
+   ```sh
+   npm run android
+   ```
+
+3. **Run on iOS:**
+   ```sh
+   npm run ios
+   ```
+
+### Running Tests
+
+We have included a comprehensive test suite covering Unit and Snapshot tests.
 
 ```sh
-# Using npm
-npm start
-
-# OR using Yarn
-yarn start
+npm test
 ```
 
-## Step 2: Build and run your app
+---
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## Architecture & approach
 
-### Android
+### 1. Architecture: Redux Toolkit Pattern & TypeScript
 
-```sh
-# Using npm
-npm run android
+We are using **Redux Toolkit** to manage global state, effectively separating UI logic from business logic. We also utilized **TypeScript** throughout the codebase to ensure robust type checking and reduce runtime errors.
 
-# OR using Yarn
-yarn android
-```
+- **Store** (`src/store/store.ts`): The central state container.
+- **Slice** (`src/store/slices/blogSlice.ts`):
+  - **State**: Manages `items` (blog list), `loading`, `error`, `page` (pagination), `searchQuery`, and `selectedTag`.
+  - **Async Thunks**: `getBlogs` and `getTags` handle side effects (API calls). They dispatch `pending`, `fulfilled`, and `rejected` actions automatically.
+  - **Pagination Logic**: When `getBlogs.fulfilled` triggers, we check if `page === 1`. If so, we **replace** the list; if `page > 1`, we **append** to the existing list.
 
-### iOS
+### 2. Networking Layer
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+- **API Client** (`src/api/blogApi.ts`):
+  - Uses **Axios** for HTTP requests.
+  - **Emulator Handler**: Includes a helper to automatically swap `localhost` to `10.0.2.2` when running on Android Emulators, ensuring the API works across both platforms.
+  - **Environment Variables**: Uses `react-native-dotenv` to inject the `API_URL` safely.
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+### 3. Core Features Implementation
 
-```sh
-bundle install
-```
+#### A. Infinite Scroll (Pagination)
 
-Then, and every time you update your native dependencies, run:
+- **Component**: `FlatList` in `HomeScreen.tsx`.
+- **Logic**:
+  - We use the `onEndReached` prop to detect when the user scrolls to the bottom.
+  - It triggers `loadMore`, which increments the Redux `page` state and dispatches `getBlogs` for the next page.
+  - **Safety Check**: We only load more if `!loading` and `hasMore` is true, preventing duplicate requests.
 
-```sh
-bundle exec pod install
-```
+#### B. Debounced Search
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+- **Problem**: Searching on every keystroke causes excessive API calls and UI performance issues.
+- **Solution**:
+  - We maintain a `localSearch` state in `HomeScreen` for immediate UI feedback (typing).
+  - A `useEffect` hook with a `setTimeout` of **500ms** waits for the user to stop typing before dispatching the actual `setSearchQuery` action to Redux.
 
-```sh
-# Using npm
-npm run ios
+#### C. Smart Tag Filter
 
-# OR using Yarn
-yarn ios
-```
+- **Component**: `TagFilter.tsx`.
+- **Interaction**: horizontal `ScrollView`.
+- **Visual Engineering**:
+  - Uses `onScroll` and `onContentSizeChange` to calculate if the content overflows the screen width.
+  - **Dynamic Arrows**: Renders floating `‹` and `›` buttons only when necessary (e.g., Right arrow hides if you scroll to the very end).
+  - Clicking an arrow programmatically scrolls the view by a fixed distance (`scrollTo`).
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+#### D. Pull-to-Refresh
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+- **Logic**: The `FlatList`'s `onRefresh` prop triggers a `handleRefresh` function.
+- **Action**: It dispatches `resetBlogs()` (clearing the list) followed immediately by fetching page 1, ensuring a clean state reload.
 
-## Step 3: Modify your app
+### 4. Testing Strategy
 
-Now that you have successfully run the app, let's make changes!
+- **Unit Tests** (`src/api/__tests__`, `src/store/slices/__tests__`):
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+  - We used **Manual Mocks** for Axios. This intercepts network requests during tests so we don't hit the real backend.
+  - Verifies that Redux state updates correctly (e.g., loading turns true, data populates).
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- **Snapshot & Component Tests** (`src/components/__tests__`):
+  - Although component testing was mentioned as optional, we proactively implemented **Snapshot Tests** using `react-test-renderer`. This ensures that UI components like `BlogCard` are rendered correctly and any unintended visual regressions are caught immediately.
