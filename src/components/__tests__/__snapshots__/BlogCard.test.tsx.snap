@@ -1,0 +1,336 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`BlogCard renders correctly with given blog data 1`] = `
+<View
+  accessibilityState={
+    {
+      "busy": undefined,
+      "checked": undefined,
+      "disabled": undefined,
+      "expanded": undefined,
+      "selected": undefined,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": undefined,
+      "min": undefined,
+      "now": undefined,
+      "text": undefined,
+    }
+  }
+  accessible={true}
+  collapsable={false}
+  focusable={true}
+  onClick={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
+  style={
+    {
+      "backgroundColor": "#FFFFFF",
+      "borderColor": "#E5E7EB",
+      "borderRadius": 16,
+      "borderWidth": 1,
+      "elevation": 5,
+      "marginBottom": 16,
+      "marginHorizontal": 16,
+      "opacity": 1,
+      "overflow": "hidden",
+      "shadowColor": "#000000",
+      "shadowOffset": {
+        "height": 4,
+        "width": 0,
+      },
+      "shadowOpacity": 0.1,
+      "shadowRadius": 12,
+    }
+  }
+>
+  <Image
+    resizeMode="cover"
+    source={
+      {
+        "uri": "https://example.com/blog.jpg",
+      }
+    }
+    style={
+      {
+        "backgroundColor": "#F3F4F6",
+        "height": 180,
+        "width": "100%",
+      }
+    }
+  />
+  <View
+    style={
+      {
+        "padding": 16,
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "justifyContent": "space-between",
+          "marginBottom": 8,
+        }
+      }
+    >
+      <Text
+        style={
+          {
+            "color": "#2563EB",
+            "fontSize": 14,
+            "fontWeight": "600",
+          }
+        }
+      >
+        John Doe
+      </Text>
+      <Text
+        style={
+          {
+            "color": "#6B7280",
+            "fontSize": 14,
+          }
+        }
+      >
+        1/1/2025
+      </Text>
+    </View>
+    <Text
+      numberOfLines={2}
+      style={
+        {
+          "color": "#1F2937",
+          "fontSize": 20,
+          "fontWeight": "600",
+          "marginBottom": 4,
+        }
+      }
+    >
+      Test Blog Title
+    </Text>
+    <Text
+      numberOfLines={3}
+      style={
+        {
+          "color": "#6B7280",
+          "fontSize": 16,
+          "lineHeight": 22,
+          "marginBottom": 16,
+        }
+      }
+    >
+      Test Subtitle
+    </Text>
+    <View
+      style={
+        {
+          "flexDirection": "row",
+          "flexWrap": "wrap",
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "backgroundColor": "#F3F4F6",
+            "borderRadius": 8,
+            "marginBottom": 4,
+            "marginRight": 8,
+            "paddingHorizontal": 8,
+            "paddingVertical": 4,
+          }
+        }
+      >
+        <Text
+          style={
+            {
+              "color": "#6B7280",
+              "fontSize": 12,
+              "fontWeight": "500",
+            }
+          }
+        >
+          #
+          react
+        </Text>
+      </View>
+      <View
+        style={
+          {
+            "backgroundColor": "#F3F4F6",
+            "borderRadius": 8,
+            "marginBottom": 4,
+            "marginRight": 8,
+            "paddingHorizontal": 8,
+            "paddingVertical": 4,
+          }
+        }
+      >
+        <Text
+          style={
+            {
+              "color": "#6B7280",
+              "fontSize": 12,
+              "fontWeight": "500",
+            }
+          }
+        >
+          #
+          testing
+        </Text>
+      </View>
+    </View>
+  </View>
+</View>
+`;
+
+exports[`BlogCard renders correctly without image and limited tags 1`] = `
+<View
+  accessibilityState={
+    {
+      "busy": undefined,
+      "checked": undefined,
+      "disabled": undefined,
+      "expanded": undefined,
+      "selected": undefined,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": undefined,
+      "min": undefined,
+      "now": undefined,
+      "text": undefined,
+    }
+  }
+  accessible={true}
+  collapsable={false}
+  focusable={true}
+  onClick={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
+  style={
+    {
+      "backgroundColor": "#FFFFFF",
+      "borderColor": "#E5E7EB",
+      "borderRadius": 16,
+      "borderWidth": 1,
+      "elevation": 5,
+      "marginBottom": 16,
+      "marginHorizontal": 16,
+      "opacity": 1,
+      "overflow": "hidden",
+      "shadowColor": "#000000",
+      "shadowOffset": {
+        "height": 4,
+        "width": 0,
+      },
+      "shadowOpacity": 0.1,
+      "shadowRadius": 12,
+    }
+  }
+>
+  <Image
+    resizeMode="cover"
+    source={
+      {
+        "uri": "https://example.com/pic.jpg",
+      }
+    }
+    style={
+      {
+        "backgroundColor": "#F3F4F6",
+        "height": 180,
+        "width": "100%",
+      }
+    }
+  />
+  <View
+    style={
+      {
+        "padding": 16,
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "justifyContent": "space-between",
+          "marginBottom": 8,
+        }
+      }
+    >
+      <Text
+        style={
+          {
+            "color": "#2563EB",
+            "fontSize": 14,
+            "fontWeight": "600",
+          }
+        }
+      >
+        John Doe
+      </Text>
+      <Text
+        style={
+          {
+            "color": "#6B7280",
+            "fontSize": 14,
+          }
+        }
+      >
+        1/1/2025
+      </Text>
+    </View>
+    <Text
+      numberOfLines={2}
+      style={
+        {
+          "color": "#1F2937",
+          "fontSize": 20,
+          "fontWeight": "600",
+          "marginBottom": 4,
+        }
+      }
+    >
+      Test Blog Title
+    </Text>
+    <Text
+      numberOfLines={3}
+      style={
+        {
+          "color": "#6B7280",
+          "fontSize": 16,
+          "lineHeight": 22,
+          "marginBottom": 16,
+        }
+      }
+    >
+      Test Subtitle
+    </Text>
+    <View
+      style={
+        {
+          "flexDirection": "row",
+          "flexWrap": "wrap",
+        }
+      }
+    />
+  </View>
+</View>
+`;
